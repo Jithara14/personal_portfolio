@@ -1,0 +1,28 @@
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: white;
+  padding: 30px;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+}
+
+.stats div {
+  text-align: center;
+  border-right: 1px solid #eee;
+}
+
+.stats div:last-child {
+  border-right: none;
+}
+
+.stats h2 {
+  color: #2f8f83;
+  font-size: 28px;
+}
+
+.stats p {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #888;
+}

@@ -1,0 +1,40 @@
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 80px 40px;
+  gap: 50px;
+}
+
+.hero-left h1 {
+  font-size: 52px;
+  font-weight: 700;
+}
+
+.hero-left h1 span {
+  color: #2f8f83;
+}
+
+.hero-left p {
+  margin-top: 20px;
+  color: #6b7280;
+  max-width: 450px;
+}
+
+.badge {
+  background: #e6f4f2;
+  color: #2f8f83;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.hero-buttons {
+  margin-top: 25px;
+}
+
+.hero-right img {
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}

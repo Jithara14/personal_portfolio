@@ -1,0 +1,27 @@
+.cta {
+  margin: 80px auto;
+  max-width: 900px;
+  background: #2f8f83;
+  color: white;
+  text-align: center;
+  padding: 60px 20px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.cta h2 {
+  font-size: 32px;
+}
+
+.cta p {
+  margin-top: 15px;
+  opacity: 0.9;
+}
+
+.cta button {
+  margin-top: 25px;
+  background: white;
+  color: #2f8f83;
+  padding: 12px 20px;
+  border-radius: 10px;
+}

@@ -1,0 +1,31 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background: white;
+  border-bottom: 1px solid #eee;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #2f8f83;
+}
+
+.nav-links a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: #555;
+}
+
+.nav-links a:hover {
+  color: #2f8f83;
+}
+
+.resume-btn {
+  background: #2f8f83;
+  color: white;
+  padding: 8px 18px;
+  border-radius: 8px;
+}
