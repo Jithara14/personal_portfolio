@@ -1,0 +1,75 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary';
+  class?: string;
+}
+
+const { href, variant = 'primary', class: className } = Astro.props;
+const Component = href ? 'a' : 'button';
+---
+
+<Component href={href} class:list={['btn', `btn-${variant}`, className]}>
+  <span class="btn-content">
+    <slot />
+  </span>
+  <div class="hover-fx"></div>
+</Component>
+
+<style>
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    overflow: hidden;
+    text-decoration: none;
+    border: none;
+    background: transparent;
+    transition: var(--transition-smooth);
+    z-index: 1;
+  }
+  .btn-primary {
+    background: var(--gradient-primary);
+    color: #fff;
+    box-shadow: var(--glow-purple);
+  }
+  .btn-secondary {
+    border: 2px solid var(--accent-cyan);
+    color: var(--text-active);
+  }
+  
+  .btn-content {
+    position: relative;
+    z-index: 2;
+  }
+  
+  .hover-fx {
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: rgba(255, 255, 255, 0.15);
+    transition: left 0.4s ease;
+    z-index: 1;
+  }
+  
+  .btn:hover .hover-fx {
+    left: 0;
+  }
+  
+  .btn-primary:hover {
+    box-shadow: 0 0 30px var(--primary-purple);
+    transform: translateY(-2px);
+  }
+  
+  .btn-secondary:hover {
+    background: var(--accent-cyan-dim);
+    box-shadow: var(--glow-cyan);
+    transform: translateY(-2px);
+  }
+</style>

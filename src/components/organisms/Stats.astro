@@ -1,0 +1,127 @@
+---
+const stats = [
+  { label: "Projects", value: 22, suffix: "+" },
+  { label: "Commits", value: 500, suffix: "+" },
+  { label: "Research", value: 2, suffix: "" }
+];
+---
+
+<div class="stats-wrapper">
+  <section class="stats-floater">
+    <div class="stats-container">
+      {stats.map(stat => (
+        <div class="stat-item">
+          <div class="stat-value font-mono" data-target={stat.value}>0{stat.suffix}</div>
+          <div class="stat-label section-label">{stat.label}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+</div>
+
+<script>
+  import anime from 'animejs/lib/anime.es.js';
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const elements = entry.target.querySelectorAll('.stat-value');
+        elements.forEach(el => {
+          const target = parseInt(el.getAttribute('data-target') || '0');
+          const suffix = el.textContent?.slice(-1) === '+' ? '+' : '';
+          
+          const obj = { value: 0 };
+          anime({
+            targets: obj,
+            value: target,
+            round: 1,
+            easing: 'easeOutExpo',
+            duration: 2000,
+            update: () => {
+              el.textContent = obj.value + suffix;
+            }
+          });
+        });
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  const container = document.querySelector('.stats-container');
+  if (container) observer.observe(container);
+</script>
+
+<style>
+  .stats-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: var(--space-lg) var(--space-md);
+    position: relative;
+    z-index: 10;
+  }
+
+  .stats-floater {
+    background: var(--surface-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem 4rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    max-width: 900px;
+    width: 100%;
+  }
+
+  .stats-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-xl);
+    text-align: center;
+    position: relative;
+  }
+
+  .stat-item {
+    position: relative;
+  }
+
+  .stat-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: calc(var(--space-xl) / -2);
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 60%;
+    background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.1), transparent);
+  }
+
+  .stat-value {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    color: var(--text-active);
+    margin-bottom: 0.25rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stat-label {
+    margin-bottom: 0;
+    font-size: 0.75rem;
+    opacity: 0.8;
+  }
+  
+  @media (max-width: 768px) {
+    .stats-floater {
+      padding: 2rem;
+    }
+    .stats-container {
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+    .stat-item:not(:last-child)::after {
+      display: none;
+    }
+  }
+</style>

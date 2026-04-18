@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../components/templates/BaseLayout.astro';
+import ProjectGrid from '../components/organisms/ProjectGrid.astro';
+---
+
+<BaseLayout title="My Work">
+  <div style="padding-top: var(--space-xl);">
+    <div style="text-align: center; margin-bottom: var(--space-md);">
+      <h1 class="text-gradient" style="font-size: 3rem;">Case Studies & Projects</h1>
+      <p style="color: var(--text-main); max-width: 600px; margin: 0 auto;">Explore the applications and research spanning AI, Data Engineering, and Full Stack methodologies.</p>
+    </div>
+    <ProjectGrid />
+  </div>
+</BaseLayout>

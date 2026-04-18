@@ -1,0 +1,39 @@
+<div class="abstract-tree-container">
+  <img src="/home/skysworth/.gemini/antigravity/brain/569a7cf3-0052-4980-afa5-a6f128e2e73a/abstract_data_tree_background_1776535981151.png" alt="Grand Data Tree" class="grand-tree" />
+  <div class="tree-mask"></div>
+</div>
+
+<style>
+  .abstract-tree-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100vw;
+    height: 100vh;
+    z-index: -2;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .grand-tree {
+    width: 130%;
+    height: 130%;
+    object-fit: cover;
+    opacity: 0.15;
+    filter: blur(2px) saturate(150%);
+    animation: drift 60s infinite linear;
+  }
+  .tree-mask {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, transparent 20%, var(--bg-color) 80%);
+    opacity: 0.6;
+  }
+  
+  @keyframes drift {
+    0% { transform: translate(-5%, -5%) rotate(0deg); }
+    50% { transform: translate(0%, 0%) rotate(1deg); }
+    100% { transform: translate(-5%, -5%) rotate(0deg); }
+  }
+</style>
+
