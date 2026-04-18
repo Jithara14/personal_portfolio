@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
 
 :root {
   --bg-color: #080a10; /* Deeper dark for high-tech aesthetic */
@@ -8,13 +8,17 @@
   --text-active: #ffffff;
   --text-main: #b8c4d8;
   --text-muted: #73829c;
-  
+
   --primary-purple: #9d00ff;
   --primary-purple-dim: rgba(157, 0, 255, 0.15);
   --accent-cyan: #00f0ff;
   --accent-cyan-dim: rgba(0, 240, 255, 0.15);
 
-  --gradient-primary: linear-gradient(135deg, var(--primary-purple) 0%, var(--accent-cyan) 100%);
+  --gradient-primary: linear-gradient(
+    135deg,
+    var(--primary-purple) 0%,
+    var(--accent-cyan) 100%
+  );
   --glow-purple: 0 0 20px var(--primary-purple-dim);
   --glow-cyan: 0 0 20px var(--accent-cyan-dim);
 
@@ -23,13 +27,13 @@
   --space-md: 2rem;
   --space-lg: 4rem;
   --space-xl: 8rem;
-  
+
   --radius-sm: 8px;
   --radius-md: 16px;
   --radius-lg: 32px;
   --radius-pill: 9999px;
-  
-  --font-mono: 'JetBrains Mono', monospace;
+
+  --font-mono: "JetBrains Mono", monospace;
   --transition-smooth: 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
@@ -41,7 +45,7 @@
 
 html {
   scroll-behavior: smooth;
-  font-family: 'Outfit', sans-serif;
+  font-family: "Outfit", sans-serif;
   background-color: var(--bg-color);
   color: var(--text-main);
 }
@@ -53,7 +57,12 @@ body {
   overflow-x: hidden;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   color: var(--text-active);
   font-weight: 700;
   line-height: 1.2;
@@ -81,27 +90,6 @@ a {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-}
-
-.tree-branch-overlay {
-  position: fixed;
-  bottom: -10%;
-  left: -5%;
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(circle, var(--accent-cyan-dim) 0%, transparent 60%);
-  filter: blur(80px);
-  opacity: 0.1;
-  pointer-events: none;
-  z-index: -1;
-}
-
-.tree-branch-overlay.right {
-  top: -10%;
-  right: -5%;
-  bottom: auto;
-  left: auto;
-  background: radial-gradient(circle, var(--primary-purple-dim) 0%, transparent 60%);
 }
 
 .font-mono {
