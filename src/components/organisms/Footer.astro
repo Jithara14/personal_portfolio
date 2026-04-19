@@ -1,0 +1,63 @@
+---
+---
+<footer class="footer">
+  <div class="footer-container">
+    <div class="branding">
+      <h3 class="text-gradient">Jithara Siriwardana</h3>
+      <p>Data Scientist specializing in AI and data-driven solutions.</p>
+    </div>
+    <div class="socials">
+      <a href="https://github.com/Jithara14" target="_blank" rel="noopener noreferrer" class="font-mono">GitHub</a>
+      <a href="https://www.linkedin.com/in/jithara-siriwardana-029897246/" target="_blank" rel="noopener noreferrer" class="font-mono">LinkedIn</a>
+      <a href="mailto:jithara456@gmail.com" class="font-mono">Email</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="font-mono">&copy; {new Date().getFullYear()} Jithara Siriwardana. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--surface-color);
+    padding: var(--space-lg) var(--space-md) var(--space-sm);
+    border-top: 1px solid var(--surface-color-light);
+    margin-top: auto;
+  }
+  .footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+  }
+  .branding h3 {
+    margin-bottom: var(--space-xs);
+  }
+  .branding p {
+    color: var(--text-muted);
+    max-width: 300px;
+  }
+  .socials {
+    display: flex;
+    gap: var(--space-sm);
+  }
+  .socials a {
+    color: var(--primary-cyan);
+    font-weight: 600;
+    transition: var(--transition-smooth);
+  }
+  .socials a:hover {
+    color: var(--secondary-purple);
+    text-shadow: var(--glow-purple);
+  }
+  .footer-bottom {
+    max-width: 1200px;
+    margin: var(--space-md) auto 0;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+</style>

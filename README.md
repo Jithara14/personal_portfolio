@@ -1,18 +1,34 @@
-# React + Vite
+# Data Scientist Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, high-performance portfolio crafted with **Astro**, **TypeScript**, and **Anime.js**, following the Atomic Design methodology.
 
-Currently, two official plugins are available:
+## Getting Started
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Install dependencies:
+   ```bash
+   pnpm install
+   ```
 
-## React Compiler
+2. Run the development server:
+   ```bash
+   pnpm run dev
+   ```
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+3. Build for production:
+   ```bash
+   pnpm run build
+   ```
 
-Note: This will impact Vite dev & build performances.
+## Architecture (Atomic Design)
 
-## Expanding the ESLint configuration
+- `src/components/atoms`: Smallest building blocks (e.g., Buttons, Icons, standard Graphics).
+- `src/components/molecules`: Combinations of atoms into functional chunks (e.g., Project Cards).
+- `src/components/organisms`: Distinct sections that shape the UI (e.g., Hero, Navbar, Skills block, Project Grid).
+- `src/components/templates`: Layout wrappers that dictate the spatial layout (e.g., BaseLayout).
+- `src/pages`: Distinct routes of the application (e.g., index, projects).
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Tech Stack
+- **Framework:** Astro 
+- **Language:** TypeScript
+- **Styling:** Modular CSS with Variables 
+- **Animation:** Anime.js
